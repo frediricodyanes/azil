@@ -32,29 +32,6 @@ Ce projet a été écrit intégralement à la main en suivant précisément les 
 - [Composer](https://getcomposer.org/)
 - (Optionnel) [Symfony CLI](https://symfony.com/download) pour un serveur de dev plus pratique
 
-### Étapes
-
-```bash
-# 1. Se placer dans le dossier du projet
-cd Frederico_437/LA/25-26_L1D
-
-# 2. Installer les dépendances
-composer install
-
-# 3. Créer la base de données SQLite et les tables
-php bin/console doctrine:database:create
-php bin/console doctrine:schema:update --force
-
-# 4. Créer un compte administrateur (email + mot de passe au choix)
-php bin/console app:create-admin admin@example.com motdepasse123
-
-# 5. Lancer le serveur
-symfony server:start
-# --- ou, sans Symfony CLI ---
-php -S localhost:8000 -t public
-```
-
-Puis ouvrir **http://localhost:8000** dans le navigateur, se connecter avec l'email/mot de passe créés à l'étape 4, et utiliser l'application.
 
 ## Structure du projet
 
@@ -90,12 +67,7 @@ Frederico_437/LA/25-26_L1D/
     └── etudiant/                    # index, new, edit, show, _form
 ```
 
-## Résoudre les problèmes courants
 
-- **"could not find driver" ou erreur pdo_sqlite** : active l'extension `pdo_sqlite` dans ton `php.ini` (décommenter `extension=pdo_sqlite`), puis redémarre le serveur.
-- **Page blanche / erreur 500** : lance `php bin/console cache:clear` puis relance le serveur. Vérifie aussi les logs dans `var/log/dev.log`.
-- **"Class ... not found"** : relance `composer install`, vérifie que `vendor/` a bien été généré.
-- Pour repartir de zéro sur la base de données : supprime `var/data.db` puis refais les étapes 3 et 4.
 
 ## Pour aller plus loin
 
